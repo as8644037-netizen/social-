@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta property="og:title" content="🌍 تحدي الجغرافيا مع الأستاذ أحمد صقر">
+    <meta property="og:description" content="اختبر معلوماتك في درس سكان وطننا العربي واعرف درجتك في النهاية!">
+    <meta property="og:image" content="https://via.placeholder.com/600x315.png?text=Mr+Ahmed+Sakr"> 
+    
+    <title>لعبة سكان الوطن العربي - أ. أحمد صقر</title>
+    
+    <style>
+        /* خلفية مبهجة وملونة */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(45deg, #FF9a9e 0%, #fad0c4 99%, #fad0c4 100%); /* ألوان متدرجة مبهجة */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .game-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            width: 90%;
+            max-width: 500px; 
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+            text-align: center;
+            border: 5px solid #FFD700; /* إطار ذهبي */
+        }
+        h1 { color: #2c3e50; font-size: 24px; margin-bottom: 5px; }
+        .teacher-tag { background: #27ae60; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 20px; }
+        .score-box { font-size: 20px; font-weight: bold; color: #e67e22; margin-bottom: 15px; }
+        .question-text { font-size: 22px; margin-bottom: 25px; color: #2c3e50; font-weight: 600; }
+        .btn { 
+            display: block; width: 100%; padding: 15px; margin: 10px 0; 
+            border: none; border-radius: 12px; cursor: pointer; 
+            font-size: 18px; font-weight: bold; transition: 0.3s; 
+            background: #3498db; color: white; box-shadow: 0 4px #2980b9;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px #2980b9; }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px #2980b9; }
+        
+        /* شاشة النتيجة النهائية */
+        #final-screen { display: none; }
+        .final-score { font-size: 48px; color: #27ae60; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <h1>🌍 سكان وطننا العربي</h1>
+        <div class="teacher-tag">إعداد: أ. أحمد صقر</div>
+        
+        <div id="game-content">
+            <div class="score-box">الدرجة الحالية: <span id="current-score">0</span></div>
+            <p id="question" class="question-text">ينقسم سكان الوطن العربي إلى (بدو، ريف، حضر).. أي فئة هي الأكثر عدداً؟</p>
+            <div id="options">
+                <button class="btn" onclick="answer(false)">البدو</button>
+                <button class="btn" onclick="checkCorrect()">الحضر</button>
+                <button class="btn" onclick="answer(false)">الريف</button>
+            </div>
+        </div>
+
+        <div id="final-screen">
+            <h2>انتهى الاختبار! 🎉</h2>
+            <p>درجتك الكلية هي:</p>
+            <div class="final-score"><span id="total-score">0</span> / 10</div>
+            <button class="btn" style="background:#27ae60" onclick="location.reload()">إعادة المحاولة</button>
+        </div>
+    </div>
+
+    <audio id="sound-correct" src="https://www.myinstants.com/media/sounds/correct.mp3"></audio>
+    <audio id="sound-wrong" src="https://www.myinstants.com/media/sounds/wrong-answer-129254.mp3"></audio>
+
+    <script>
+        let score = 0;
+
+        function checkCorrect() {
+            score += 10; // إضافة 10 درجات لكل إجابة صحيحة
+            document.getElementById('current-score').innerText = score;
+            document.getElementById('sound-correct').play();
+            showFinal();
+        }
+
+        function answer(isCorrect) {
+            if(!isCorrect) {
+                document.getElementById('sound-wrong').play();
+                alert("إجابة خاطئة! حاول مرة أخرى");
+            }
+        }
+
+        function showFinal() {
+            document.getElementById('game-content').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'block';
+            document.getElementById('total-score').innerText = score;
+        }
+    </script>
+
+</body>
+</html>
